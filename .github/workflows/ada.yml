@@ -27,9 +27,11 @@ jobs:
 
     - name: Generate
       run: |
+        export GPR_PROJECT_PATH=$PWD
+        export PATH=$PWD/compiler/bin:$PATH
         cd test
         gprbuild -p -P google-protobuf-test.gpr -XGENERATE=True
-      
+
     - name: Debug generated files
       run: |
         sed -n '1,120p' test/src/gen/protobuf_unittest_import.ads || true
