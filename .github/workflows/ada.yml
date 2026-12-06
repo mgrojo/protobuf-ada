@@ -25,21 +25,20 @@ jobs:
         sudo apt-get update &&
         sudo apt-get install g++ gnat gprbuild libboost-dev libaunit-dev libprotobuf-dev libprotoc-dev protobuf-compiler
 
-    - name: Build
-      run: make all || true
-
-    - name: Debug generated files
-      if: always()
+    - name: Toolchain versions
       run: |
-        echo "===== protobuf_unittest_import.ads ====="
-        sed -n '1,120p' test/src/gen/protobuf_unittest_import.ads || true
-    
-        echo
-        echo "===== ImportEnum ====="
-        grep -n "ImportEnum\|IMPORT_FOO\|IMPORT_BAR" \
-          test/src/gen/protobuf_unittest_import.ads || true
-    
-        echo
-        echo "===== References ====="
-        grep -n "Protobuf_Unittest_Import" \
-          test/src/gen/protobuf_unittest-testalltypes.ads || true
+        protoc --version
+        gnat --version
+        gprbuild --version
+        dpkg-query -W protobuf-compiler libprotobuf-dev libprotoc-dev
+
+    - name: Build
+      run: make all
+
+    - name: Upload generated Ada sources
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: generated-ada-${{ matrix.os }}
+        path: test/src/gen/
+        if-no-files-found: warn
