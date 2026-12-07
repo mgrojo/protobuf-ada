@@ -154,9 +154,9 @@ namespace google {
 
 	  for (int i = 0; i < descriptor->enum_type_count(); i++) {
 	    printer->Print("\n");
-		EnumGenerator enumGenerator(descriptor->enum_type(i));
+	    EnumGenerator enumGenerator(descriptor->enum_type(i));
 	    enumGenerator.GenerateDefinition(printer);
-		printer->Print("\n");
+	    printer->Print("\n");
 	  }
 
 	  for (int i = 0; i < descriptor->nested_type_count(); i++) {
