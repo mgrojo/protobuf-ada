@@ -57,18 +57,6 @@ namespace google {
 
 	// =========================================================================================
 	void FileGenerator::GenerateSpecification(io::Printer* printer) {
-		std::cerr
-		<< "FILE=" << file_->name()
-		<< " messages=" << file_->message_type_count()
-		<< " enums=" << file_->enum_type_count()
-		<< std::endl;
-
-		for (int i = 0; i < file_->enum_type_count(); ++i) {
-		std::cerr
-			<< "  ENUM="
-			<< file_->enum_type(i)->full_name()
-			<< std::endl;
-		}
 	  printer->Print("--  begin " "read only\n"
 			 "pragma Warnings (Off);\n"
 			 "pragma Ada_2012;\n",
