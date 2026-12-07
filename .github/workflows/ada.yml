@@ -36,7 +36,7 @@ jobs:
       run: make all
 
     - name: Upload generated Ada sources
-      if: always()
+      if: ${{ failure() || runner.debug == '1' }}
       uses: actions/upload-artifact@v4
       with:
         name: generated-ada-${{ matrix.os }}
