@@ -1,4 +1,12 @@
 all:
+# unittest_import.proto and unittest_import_public.proto share
+# the same Protobuf package, so both generate
+# protobuf_unittest_import.ads.
+# The result previously depended on the source-processing order
+# selected by gprbuild, which differs between environments.
+# Generate these fixtures explicitly in dependency order and
+# assert that ImportEnum remains in the resulting parent
+# package.
 	mkdir -p src/gen
 	protoc --proto_path=src --ada_out=src/gen unittest_import_public.proto
 	protoc --proto_path=src --ada_out=src/gen unittest_import.proto
