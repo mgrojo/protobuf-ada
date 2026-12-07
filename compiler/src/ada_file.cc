@@ -113,8 +113,16 @@ namespace google {
 
 	  for (int i = 0; i < file_->enum_type_count(); i++) {
 	    printer->Print("\n");
+		std::cerr
+			<< "GENERATING TOP ENUM "
+			<< file_->enum_type(i)->full_name()
+			<< std::endl;
 	    EnumGenerator enumGenerator(file_->enum_type(i));
 	    enumGenerator.GenerateDefinition(printer);
+				std::cerr
+			<< "GENERATED TOP ENUM "
+			<< file_->enum_type(i)->full_name()
+			<< std::endl;
 	    printer->Print("\n");
 	  }
 
@@ -166,9 +174,17 @@ namespace google {
 
 	  for (int i = 0; i < descriptor->enum_type_count(); i++) {
 	    printer->Print("\n");
-	    EnumGenerator enumGenerator(descriptor->enum_type(i));
+		std::cerr
+			<< "GENERATING ENUM "
+			<< descriptor->enum_type(i)->full_name()
+			<< std::endl;
+		EnumGenerator enumGenerator(descriptor->enum_type(i));
 	    enumGenerator.GenerateDefinition(printer);
-	    printer->Print("\n");
+		std::cerr
+			<< "GENERATED ENUM "
+			<< descriptor->enum_type(i)->full_name()
+			<< std::endl;
+		printer->Print("\n");
 	  }
 
 	  for (int i = 0; i < descriptor->nested_type_count(); i++) {

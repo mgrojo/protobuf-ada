@@ -101,7 +101,13 @@ namespace google {
 	  }
 	  ada_filename = ada_filename + ".ads";
 	  all_files.push_back(ada_filename);
-
+std::cerr
+  << "OPEN FILE "
+  << ada_filename
+  << " FROM "
+  << file->name()
+  << std::endl;
+  
 	  // Generate specification for parent ada file
       boost::scoped_ptr<io::ZeroCopyOutputStream> output(context->Open(ada_filename));
 	  io::Printer printer(output.get(), '$');
